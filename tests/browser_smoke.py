@@ -1,16 +1,14 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Exercise a project deployment with the actual reviewed edition in Chromium."""
+import os
+import shutil
+import tempfile
+import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import shutil
-import tempfile
-import sys
-import threading
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from build import build
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -21,70 +19,61 @@ class QuietHandler(SimpleHTTPRequestHandler):
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as temporary:
-        shutil.copytree(ROOT / "dist", Path(temporary) / "example-tool")
-        example = Path(temporary) / "preset-fixture"
-        example.mkdir()
-        shutil.copytree(ROOT / "web", example / "web")
-        shutil.copytree(ROOT / "examples/common-pages", example / "common-pages")
-        for name in ("tool.json", "README.md"):
-            shutil.copyfile(ROOT / name, example / name)
-        build(example)
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
+    with tempfile.TemporaryDirectory() as temp:
+        shutil.copytree(ROOT / "dist", Path(temp) / "parkingledger")
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temp))
         threading.Thread(target=server.serve_forever, daemon=True).start()
+        url = f"http://127.0.0.1:{server.server_port}/parkingledger/"
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 1000})
+                browser = p.chromium.launch(executable_path=os.environ.get("CHROME_BIN"))
+                page = browser.new_page(viewport={"width": 1280, "height": 980})
                 errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").input_value() == "Halifax\nLangley\nHalifax\nVancouver"
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert "1 duplicate removed" in page.locator("#status").inner_text()
-                page.locator("#input").fill('<img src=x onerror="alert(1)">\n<img src=x onerror="alert(1)">')
-                assert page.locator("#output").input_value() == '<img src=x onerror="alert(1)">'
-                assert page.locator("img").count() == 0
-                page.locator("#clear").click()
-                assert page.locator("#output").input_value() == ""
-                assert "Paste one item per line" in page.locator("#status").inner_text()
-                page.locator("#sample").click()
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
+                page.on("pageerror", lambda err: errors.append(str(err)))
+                page.route("**/assets/*", lambda r: r.abort())
+                page.goto(url)
+                expect(page.locator("#app")).to_be_visible()
+                expect(page.locator("#facts")).to_contain_text("2,051,175")
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
+                page.locator("#chart button").last.click()
+                expect(page.locator("#peak")).to_contain_text("2025")
+                page.locator("#policy").click()
+                expect(page.locator("#breakdown")).to_contain_text("220,662")
+                page.locator("#to").select_option("2025")
+                page.locator("#quick button").nth(1).click()
+                expect(page.locator("#facts")).to_contain_text("270,929")
+                with page.expect_download() as file:
+                    page.locator("#download").click()
+                assert '"2025"' in file.value.path().read_text()
+                page.locator("#to").select_option("2024")
+                page.locator("[data-unit=fine]").click()
+                expect(page.locator("#breakdown")).to_contain_text("108,634")
+                page.locator("#from").select_option("2009")
+                expect(page.locator("#change")).to_contain_text("No like-for-like comparison")
+                page.locator("#finder summary").click()
+                page.locator("#search").fill("<img>")
+                expect(page.locator("#matches")).to_contain_text("No matches")
+                page.locator("#search").fill("hydrant")
+                page.locator("#suggestions button").first.focus()
+                page.keyboard.press("Enter")
+                expect(page.locator("#chosen")).to_contain_text("HYDRANT")
                 page.set_viewport_size({"width": 390, "height": 844})
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").bounding_box()["y"] < 844
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.goto(url + "?code=207&from=2023&to=2025")
+                expect(page.locator("#facts")).to_contain_text("366,917")
+                assert page.locator("#offence").bounding_box()["y"] < 844
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
-                page.goto(f"http://127.0.0.1:{server.server_port}/preset-fixture/dist/remove-duplicate-cities/")
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.locator("#input").fill("Surrey\nSurrey\nOttawa")
-                assert page.locator("#output").input_value() == "Surrey\nOttawa"
-                page.get_by_role("button", name="Restore example").click()
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                for mode in ("light", "dark"):
-                    page.emulate_media(color_scheme=mode)
-                    for theme in ("forest", "clay", "orchid", "lagoon", "cobalt"):
-                        ratios = page.evaluate("""theme => {
-                          document.documentElement.dataset.theme = theme;
-                          function luminance(rgb) {
-                            const values = rgb.match(/[0-9]+/g).slice(0,3).map(n => n/255)
-                              .map(c => c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4);
-                            return .2126*values[0]+.7152*values[1]+.0722*values[2];
-                          }
-                          return [['body','body'],['#status','section'],['#input','#input'],['#sample','#sample']]
-                            .map(([fg,bg]) => {
-                              const a=luminance(getComputedStyle(document.querySelector(fg)).color);
-                              const b=luminance(getComputedStyle(document.querySelector(bg)).backgroundColor);
-                              return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
-                            });
-                        }""", theme)
-                        assert min(ratios) >= 4.5, (theme, mode, ratios)
+                page.locator("[data-unit=hour]").click()
+                expect(page.locator("#breakdown tr")).to_have_count(25)
+                page.locator("#quick button").first.click()
+                for width in (390, 320, 768, 821, 1280):
+                    page.set_viewport_size({"width": width, "height": 844})
+                    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), width
+                page.route("**/ledger.json", lambda route: route.fulfill(json={"count":0,"years":[]}))
+                page.goto(url)
+                expect(page.locator("#notice")).to_contain_text("could not be verified")
+                expect(page.locator("#app")).to_be_hidden()
                 assert not errors, errors
                 browser.close()
-            print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")
         finally:
             server.shutdown()
 

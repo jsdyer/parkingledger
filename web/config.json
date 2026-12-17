@@ -1,0 +1,67 @@
+{
+  "baselineYearsBack": 2,
+  "shortcuts": [
+    [
+      "207",
+      "PARK MACHINE-REQD FEE NOT PAID",
+      "Unpaid parking machine"
+    ],
+    [
+      "15",
+      "PARK-WITHIN 3M OF FIRE HYDRANT",
+      "Near a hydrant"
+    ],
+    [
+      "3",
+      "PARK ON PRIVATE PROPERTY",
+      "Private property"
+    ],
+    [
+      "2",
+      "PARK - LONGER THAN 3 HOURS",
+      "Over three hours"
+    ]
+  ],
+  "labels": [
+    [
+      "5",
+      "PARK-SIGNED HWY-PROHIBIT DY/TM",
+      "Parking during posted restrictions"
+    ],
+    [
+      "29",
+      "PARK PROHIBITED TIME NO PERMIT",
+      "No permit during restricted hours"
+    ],
+    [
+      "9",
+      "STOP-SIGNED HWY-PROHIBIT TM/DY",
+      "Stopping during posted restrictions"
+    ],
+    [
+      "403",
+      "STOP-SIGNED HIGHWAY-RUSH HOUR",
+      "Stopping during rush hour"
+    ],
+    [
+      "312",
+      "PARKING MACH-NOT USED/NO FEE",
+      "Machine unused or fee unpaid"
+    ],
+    [
+      "8",
+      "STAND VEH.-PROHIBIT TIME/DAY",
+      "Standing during restricted hours"
+    ],
+    [
+      "4",
+      "PARK ON MUNICIPAL PROPERTY",
+      "Municipal property"
+    ],
+    [
+      "6",
+      "PARK-SIGNED HWY-EXC PERMT TIME",
+      "Over the posted limit"
+    ]
+  ]
+}

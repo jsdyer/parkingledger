@@ -1,0 +1,186 @@
+{
+  "checked": "2026-12-17",
+  "archives": [
+    {
+      "year": 2008,
+      "modified": "2015-02-03",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/4042b925-4797-48c1-b417-475b2c0ea796/download/parking_tickets_2008.zip",
+      "bytes": 40985364,
+      "sha256": "43f60e620f5e0a83f40cf73849494d4af35605efe3a6e2dd17bb8f22ef8ce24b",
+      "addressQuotes": 1,
+      "rows": 2868448,
+      "unknownHour": 3511
+    },
+    {
+      "year": 2009,
+      "modified": "2015-02-03",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/651f97ec-af99-4e24-94ac-0f00093aff99/download/parking_tickets_2009.zip",
+      "bytes": 32854807,
+      "sha256": "c91d71b829d100bf6977e79ca4b6a801b16056edc40c223601efd1ee133cd105",
+      "addressQuotes": 1,
+      "rows": 2774553,
+      "unknownHour": 2913
+    },
+    {
+      "year": 2010,
+      "modified": "2015-02-03",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/6167002f-4a67-47f2-8250-c42fe6bb896d/download/parking_tickets_2010.zip",
+      "bytes": 39442440,
+      "sha256": "15cac3701c866ce64468c7da93e3f7a4b8d0971167169f21a36ee8471a1e29be",
+      "addressQuotes": 2,
+      "rows": 2760045,
+      "unknownHour": 2565
+    },
+    {
+      "year": 2011,
+      "modified": "2015-02-03",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/312bc336-1d52-445d-98a4-ea385fd89d11/download/parking_tickets_2011.zip",
+      "bytes": 33735143,
+      "sha256": "8d27265836928857e2fe08394cdc9ec5ffc454c8a50c788139b9467e8e0e957f",
+      "addressQuotes": 0,
+      "rows": 2805492,
+      "unknownHour": 2067
+    },
+    {
+      "year": 2012,
+      "modified": "2015-02-03",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/27059645-a22f-445d-81a9-6f4f11ac403e/download/parking_tickets_2012.zip",
+      "bytes": 34582457,
+      "sha256": "4076ea7dc7c3b6362b601daa1a1f070dbbf6979cff74b2db65333eb09db7ab87",
+      "addressQuotes": 0,
+      "rows": 2746154,
+      "unknownHour": 1730
+    },
+    {
+      "year": 2013,
+      "modified": "2015-02-25",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/f8f7039f-9548-4d9c-a9fe-4d2e91015ea8/download/parking_tickets_2013.zip",
+      "bytes": 31773270,
+      "sha256": "84cba290d25f8188edd47f64c56de3b6bf9bc39a23b809641cf76448af501b2a",
+      "addressQuotes": 1,
+      "rows": 2613156,
+      "unknownHour": 1403
+    },
+    {
+      "year": 2014,
+      "modified": "2015-02-03",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/3a4673ed-9caa-4e06-8746-a8ac36de7ed2/download/parking_tickets_2014.zip",
+      "bytes": 31145115,
+      "sha256": "8c65955dd19b9e3c6d2e134fad738c18d59d67bc241ec7fd4980cf49f0768f36",
+      "addressQuotes": 0,
+      "rows": 2484983,
+      "unknownHour": 1255
+    },
+    {
+      "year": 2015,
+      "modified": "2016-03-08",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/81c8d080-864f-4dd7-aa92-325259eb00e0/download/parking_tickets_2015.zip",
+      "bytes": 26350501,
+      "sha256": "5750305ec20e9920d4e5fe3f21d1ab36e54bb47e750c5fe1e7f42c5cd959f948",
+      "addressQuotes": 0,
+      "rows": 2168493,
+      "unknownHour": 1431
+    },
+    {
+      "year": 2016,
+      "modified": "2017-03-01",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/2fbcff61-4c3b-42a7-bdc5-02fb07e728aa/download/parking_tickets_2016.zip",
+      "bytes": 27234406,
+      "sha256": "a140a929b89133add788d7b3ecf4d315d78bcab5bc3dfa1117c1cb42265de80d",
+      "addressQuotes": 0,
+      "rows": 2254761,
+      "unknownHour": 1329
+    },
+    {
+      "year": 2017,
+      "modified": "2018-10-04",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/f1e9e1a3-cc95-4ce4-9dbe-081d9e6edc4a/download/parking_tickets_2017.zip",
+      "bytes": 25804698,
+      "sha256": "4a3a4f90874a16f32a39d328ece4acda774b7f5d6ad370ee4cce4fb35ccd5023",
+      "addressQuotes": 1,
+      "rows": 2144226,
+      "unknownHour": 1377
+    },
+    {
+      "year": 2018,
+      "modified": "2019-01-31",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/590e5f97-461b-4f72-b448-ef52bbfd1296/download/parking_tickets_2018.zip",
+      "bytes": 24403357,
+      "sha256": "201cd460a5db5c26b6a1f27ed98c882fea66c9efe1b3636c5f743d9ff08fc21b",
+      "addressQuotes": 0,
+      "rows": 2044288,
+      "unknownHour": 1551
+    },
+    {
+      "year": 2019,
+      "modified": "2021-02-23",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/91006b8a-f018-4627-9353-4dfdab71861d/download/parking_tags_data_2019.zip",
+      "bytes": 25146627,
+      "sha256": "1cadaefce32dfff8eb792727e68fbdb16a411af7263dcf0c25471a1eaf4a830f",
+      "addressQuotes": 0,
+      "rows": 2213939,
+      "unknownHour": 1959
+    },
+    {
+      "year": 2020,
+      "modified": "2021-02-23",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/0d26a209-6e61-4154-9d70-8a6ad0e2d14d/download/parking_tags_data_2020.zip",
+      "bytes": 15829593,
+      "sha256": "a13941465463f61459f84565838ea28ff14c17be9cc904cc2e2ebbcf0c08a9f1",
+      "addressQuotes": 0,
+      "rows": 1403663,
+      "unknownHour": 1301
+    },
+    {
+      "year": 2021,
+      "modified": "2022-11-03",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/4ba88ad4-897f-4916-b032-a3d353ed1a9a/download/parking_tickets_2021.zip",
+      "bytes": 16970091,
+      "sha256": "98ae5eb163c8f892346bdde85c7c8c4af22fc2497470fee5a8975751402f55ef",
+      "addressQuotes": 0,
+      "rows": 1481709,
+      "unknownHour": 904
+    },
+    {
+      "year": 2022,
+      "modified": "2023-03-06",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/a0586d31-675e-4669-bcd7-b96325bfdf32/download/parking-tickets-2022.zip",
+      "bytes": 22725118,
+      "sha256": "8221517398e254747b2b5e8ba8553e5a1d7fc7be2465d09e7116ff8127642320",
+      "addressQuotes": 0,
+      "rows": 1821887,
+      "unknownHour": 964
+    },
+    {
+      "year": 2023,
+      "modified": "2025-03-13",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/95b34a0c-3403-4075-aa37-e9a91c4d4f29/download/parking-tickets-2023.zip",
+      "bytes": 27996259,
+      "sha256": "ab820e2707a7be601448d284c2c08622974996b98caf8b523d809ae96ff12ea7",
+      "addressQuotes": 0,
+      "rows": 2256360,
+      "unknownHour": 697
+    },
+    {
+      "year": 2024,
+      "modified": "2025-03-13",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/3263cbd6-39f8-46c9-8ca6-bd8ffc730157/download/parking-tickets-2024.zip",
+      "bytes": 27157624,
+      "sha256": "ad216c2c4b93ab63112d7dddde43f843d593ab8789dfda46d942e36b8fa2acea",
+      "addressQuotes": 0,
+      "rows": 2147159,
+      "unknownHour": 252
+    },
+    {
+      "year": 2025,
+      "modified": "2026-05-13",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/0c4aa89c-ec26-45f7-86a1-eee89e9e3fb1/download/parking-tickets-2025.zip",
+      "bytes": 26646990,
+      "sha256": "89c7df9eacbc7ade1ec9964dfc0bc1664c7b6414c553195f1861920c0585e209",
+      "addressQuotes": 0,
+      "rows": 2051175,
+      "unknownHour": 422,
+      "summary": true
+    }
+  ]
+}

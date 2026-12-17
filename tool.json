@@ -1,16 +1,39 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "parkingledger",
+  "title": "Parking Ledger",
+  "description": "Compare Toronto parking tickets by year, month, hour and offence. See how fines changed and download the figures.",
+  "category": "places",
+  "tags": [
+    "Toronto",
+    "parking",
+    "fines",
+    "history"
+  ],
+  "icon": "receipt-text",
+  "url": "/parkingledger/",
+  "source": "https://github.com/jsdyer/parkingledger",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "City of Toronto parking ticket records for 2008–2025, grouped by offence and time.",
+    "cadence": "Fixed annual editions reviewed manually.",
+    "probes": [
+      {
+        "label": "Toronto ticket archive checked",
+        "url": "https://coolcode.ca/parkingledger/data/ledger.json",
+        "path": [
+          "checked"
+        ],
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "ticket records"
+        },
+        "value": "2026-12-17",
+        "count": 41040491
+      }
+    ]
   }
 }

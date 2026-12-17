@@ -1,40 +1,110 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="cobalt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <title>Toronto parking ticket history by offence and fine · CoolCode</title>
+  <link rel="icon" href="./sign.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
   <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
+  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions</a></header>
   <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+    <div class="mast">
+      <div class="sign" aria-hidden="true"></div>
+      <div>
+        <div class="kicker">Toronto · <span id="period">City archives</span></div>
+        <h1>{{TITLE}}</h1>
+        <p class="intro">{{DESCRIPTION}}</p>
+        {{COMMITMENTS}}
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
+    </div>
+    <noscript><p>Enable JavaScript for the comparison, or download the source archives below.</p></noscript>
+    <p role="status" id="notice">Checking ticket totals…</p>
+    <div id="app" hidden>
+      <section class="desk" aria-labelledby="question">
+        <h2 id="question">How did ticketing change?</h2>
+        <div class="choices" id="quick"></div>
+        <div class="controls">
+          <label>Parking offence<select id="offence"></select></label>
+          <label>Earlier year<select id="from"></select></label>
+          <label>Later year<select id="to"></select></label>
+        </div>
+        <details class="find" id="finder">
+          <summary>Find an offence by keyword or code</summary>
+          <label>Search Toronto’s descriptions<input type="search" id="search" placeholder="Try hydrant, rush hour or 207" autocomplete="off"></label>
+          <div role="status" id="matches"></div>
+          <div id="suggestions"></div>
+        </details>
+        <div class="slip" aria-live="polite" aria-atomic="true">
+          <h3 id="chosen"></h3>
+          <div id="change"></div>
+          <table id="facts" aria-label="Toronto ticket totals"></table>
+          <p id="caution">Set fines are amounts on tickets. How much the city collected is unknown.</p>
+        </div>
+        <div class="actions">
+          <button id="share">Copy comparison link</button>
+          <a id="download" download="toronto-tickets.csv">Monthly CSV · All years</a>
+          <a href="#sources">Check the sources</a>
+        </div>
+        <p id="feedback" role="status"></p>
+      </section>
+      <section class="paper" aria-labelledby="annual">
+        <div class="kicker" id="subject"></div>
+        <h2 id="annual">Tickets by year</h2>
+        <p id="peak"></p>
+        <div id="chart" role="group" aria-label="Select a year for its ticket count"></div>
+        <p class="caption">Select a year to read the ticket count. Bars start at zero. A dash means the city file has no match for this code and wording.</p>
+        <details><summary>See annual counts and set fines</summary>
+          <table><thead><tr><th>Year</th><th>Tickets</th><th>Set fines (CAD)</th></tr></thead><tbody id="history"></tbody></table>
+        </details>
+      </section>
+      <div class="split">
+        <section class="paper" aria-labelledby="details">
+          <div class="kicker" id="detailSubject"></div><h2 id="details" tabindex="-1">Compare ticket counts</h2>
+          <div class="choices" id="units" aria-label="Group tickets by">
+            <button data-unit="month" aria-pressed="true">Month</button>
+            <button data-unit="hour" aria-pressed="false">Hour</button>
+            <button data-unit="fine" aria-pressed="false">Fine</button>
+          </div>
+          <p class="caption" id="detailInfo"></p>
+          <table><thead id="labels"></thead><tbody id="breakdown"></tbody></table>
+        </section>
+        <div>
+          <section class="paper" aria-labelledby="ranking">
+            <h2 id="ranking"></h2>
+            <p class="caption">Select a citywide offence to compare it across years.</p>
+            <ol id="leaders"></ol>
+          </section>
+          <section class="note">
+            <h2>What changed in 2024?</h2>
+            <p>Toronto <a href="https://www.toronto.ca/news/city-of-toronto-parking-fines-to-increase-on-august-1-to-support-safer-roads-and-reduce-congestion/">raised 123 parking fines on August 1</a>. Select 2024 and group by fine to see the amounts issued that year.</p>
+            <button id="policy">Compare parking machine fines in 2023 and 2024</button>
+            <p>Traffic, enforcement and reporting also change. Ticket counts alone can’t establish why a number changed or your chances of a ticket.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+    <section id="sources" class="paper">
+      <h2>What’s in the ledger?</h2>
+      <p id="coverage"></p>
+      <p>The <a href="https://open.toronto.ca/dataset/parking-tickets/">City of Toronto’s annual files</a> exclude incomplete city records. Each published ticket row counts once. The comparison matches both the code and the wording, ignoring case and outer spaces. Changed wording starts a separate series.</p>
+      <p>Amounts are Canadian dollars at the time. For a current ticket, see <a href="https://www.toronto.ca/services-payments/tickets-fines-penalties/parking-violations/about-parking-violations/">Toronto’s parking violation guidance</a>.</p>
+      <details><summary>Check each ZIP, ticket count and missing hour</summary>
+        <table><thead><tr><th>City ZIP</th><th>Tickets</th><th>Unknown hour</th></tr></thead><tbody id="audit"></tbody></table>
+        <p class="caption" id="quality"></p>
+        <p><a href="./data/ledger.json" download>Download aggregate data and file checksums (JSON)</a></p>
+      </details>
+      <p class="caption">Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>.</p>
     </section>
     <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
+    <nav aria-label="Related tools"><a href="https://coolcode.ca/metermath/">Estimate parking fees in other cities with Meter Math</a><a href="https://coolcode.ca/bikecounts/bike-share/">Explore Toronto bike share by hour</a></nav>
+    <aside>Filtering happens in this tab. Shared links include the offence and years. Search text stays on your device.</aside>
   </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+  <footer>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode</a> · {{ISSUE_LINK}}</footer>
 </body>
 </html>

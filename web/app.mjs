@@ -1,4 +1,4 @@
-import {key,indexLedger,projection,sum,money,shortcuts,csvData,breakdown,titles,difference} from './model.mjs'
+import {key,indexLedger,projection,sum,money,shortcuts,csvData,breakdown,breakdownCsv,prices,titles,difference} from './model.mjs'
 
 const $ = id => document.getElementById(id)
 const fmt = n => n == null ? '—' : n.toLocaleString('en-CA')
@@ -74,26 +74,32 @@ function comparison(a,b,from,to) {
     c.replaceWith(th)
   }
 }
-function compareRows(unit,from,to,a,b) {
+function compareRows(unit,from,to,a,b,amount,options,showMonthly) {
   const label = el('tr')
   for (const text of [titles[unit],String(from),String(to)]) label.append(el('th',text))
   $('labels').replaceChildren(label)
-  const data = breakdown(a,b,unit)
+  const data = breakdown(a,b,unit,amount)
   const scale = Math.max(1,...data.flatMap(r => r.slice(1)))
   $('detailInfo').textContent = {
-    month:'All tickets in each calendar month. Months differ in length.',
+    month:amount !== '' ? 'Only ' + money(Number(amount)) + ' tickets appear in this table. A dash means no matching offence that year.' : 'All tickets in each calendar month. Months differ in length.',
     hour:'Local hour starting at the time shown. Missing and invalid times appear as Unknown.',
-    fine:'Number of tickets at each listed amount. Zero-dollar entries remain as recorded.'
+    fine:'Select an amount to see its monthly counts. Zero-dollar entries remain as recorded.'
   }[unit]
   const table = $('breakdown')
   table.replaceChildren()
-  for (const [name,x,y] of data) {
+  for (const [index,[name,x,y]] of data.entries()) {
     const tr = row(name, fmt(x), fmt(y))
+    if (unit === 'fine') {
+      const link = button(name, () => showMonthly(options[index]))
+      link.setAttribute('aria-label','View ' + name + ' tickets by month')
+      tr.firstChild.replaceChildren(link)
+    }
     if (x) tr.children[1].style.setProperty('--pct',(x * 100 / scale)+'%')
     if (y) tr.children[2].style.setProperty('--pct',(y * 100 / scale)+'%')
     table.append(tr)
   }
   if (!data.length) $('detailInfo').textContent = 'Neither year has a match. Choose another year.'
+  return data
 }
 function evidence(data) {
   const years = data.years
@@ -146,7 +152,16 @@ async function start() {
   }
   if ((params.has('from') && from.value !== params.get('from')) || (params.has('to') && to.value !== params.get('to')))
     warning += ' The requested years were unavailable. Check the years shown.'
-  let unit = 'month', blob, url
+  let unit = ['hour','fine'].includes(params.get('unit')) ? params.get('unit') : 'month'
+  let amount = unit === 'month' ? params.get('fine') || '' : ''
+  let blob, detailBlob, url
+  function showMonthly(price) {
+    unit = 'month'
+    amount = price
+    render()
+    $('amount').focus({preventScroll:true})
+    $('details').scrollIntoView({block:'start'})
+  }
   function select(id, focusResults=false) {
     choice.value = id
     $('finder').open = false
@@ -186,7 +201,16 @@ async function start() {
     $('detailSubject').textContent = describe(entry)
     comparison(a,b,start,end)
     chart(series,start,end)
-    compareRows(unit,start,end,a,b)
+    const options = prices(a,b)
+    if (amount && !options.includes(amount)) {
+      amount = ''
+      $('feedback').textContent = 'That fine is unavailable for this comparison. Showing all amounts.'
+    }
+    for (const btn of $('units').children) btn.setAttribute('aria-pressed',String(btn.dataset.unit === unit))
+    $('fine-control').hidden = unit !== 'month' || !options.length
+    $('amount').replaceChildren(new Option('All amounts',''),...options.map(v => new Option(money(Number(v)),v)))
+    $('amount').value = amount
+    const detail = compareRows(unit,start,end,a,b,amount,options,showMonthly)
     const groups = records.find(r => r.year === end).groups
     const top = [...groups.values()].map(g => [g,sum(g.hours)]).sort((x,y) => y[1]-x[1]).slice(0,8)
     $('ranking').textContent = 'Top offences in ' + end
@@ -201,7 +225,15 @@ async function start() {
     if (entry) { p.set('code',entry.code); p.set('label',entry.label) }
     p.set('from',start)
     p.set('to',end)
+    if (unit !== 'month') p.set('unit',unit)
+    if (amount) p.set('fine',amount)
     url = location.origin + location.pathname + '?' + p
+    $('viewLink').href = url + '#details'
+    if (detailBlob) URL.revokeObjectURL(detailBlob)
+    const tableCsv = breakdownCsv(detail,id,unit,amount,start,end)
+    detailBlob = URL.createObjectURL(new Blob([tableCsv],{type:'text/csv;charset=utf-8'}))
+    $('detailDownload').href = detailBlob
+    $('detailDownload').download = 'toronto-' + unit + '-' + start + '-' + end + (amount ? '-' + amount + 'CAD' : '') + '.csv'
     if (blob) URL.revokeObjectURL(blob)
     blob = URL.createObjectURL(new Blob([csvData(series,id)],{type:'text/csv;charset=utf-8'}))
     $('download').href = blob
@@ -219,9 +251,10 @@ async function start() {
   }
   for (const btn of $('units').children) btn.onclick = () => {
     unit = btn.dataset.unit
-    for (const b of $('units').children) b.setAttribute('aria-pressed',String(btn === b))
+    amount = ''
     render()
   }
+  $('amount').onchange = () => { amount = $('amount').value; render() }
   choice.onchange = () => select(choice.value)
   from.onchange = () => { if (+from.value >= +to.value) to.value = +from.value+1; render() }
   to.onchange = () => { if (+to.value <= +from.value) from.value = +to.value-1; render() }
@@ -238,6 +271,7 @@ async function start() {
   $('app').hidden = false
   $('notice').textContent = warning
   $('notice').hidden = !warning
+  if (location.hash === '#details') $('details').scrollIntoView({block:'start'})
 }
 start().catch(error => {
   console.error(error)

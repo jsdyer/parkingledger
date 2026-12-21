@@ -34,18 +34,20 @@ export function indexLedger(data) {
 
 export function aggregate(groups) {
   const hours = zeros(25), monthly = zeros(12), fines = {}, monthlyValue = zeros(12)
+  const byMonth = Array.from({length:12},() => ({}))
   for (const item of groups) {
     item.hours.forEach((n, h) => hours[h] += n)
     item.months.forEach((month, m) => {
       for (const [amount,n] of Object.entries(month)) {
         fines[amount] = (fines[amount] || 0) + n
+        byMonth[m][amount] = (byMonth[m][amount] || 0) + n
         monthly[m] += n
         monthlyValue[m] += Number(amount) * n
       }
     })
   }
   const count = sum(hours)
-  return count ? {hours, monthly, fines, count, monthlyValue, total:sum(monthlyValue)} : null
+  return count ? {hours, monthly, fines, byMonth, count, monthlyValue, total:sum(monthlyValue)} : null
 }
 
 export function projection(records, selected) {
@@ -61,15 +63,19 @@ export function shortcuts(categories, config) {
   })
 }
 
-export function breakdown(a,b,unit) {
+export function prices(a,b) {
+  return Object.keys({...a?.fines,...b?.fines}).sort((x,y) => Number(x) - Number(y))
+}
+
+export function breakdown(a,b,unit,amount='') {
   const both = [a,b]
   if (unit === 'hour') return Array.from({length:25}, (_,i) => [
     i === 24 ? 'Unknown' : String(i).padStart(2,'0') + ':00', ...both.map(v => v?.hours[i] ?? null)])
   if (unit === 'fine') {
-    const prices = Object.keys({...a?.fines,...b?.fines}).map(Number).sort((x,y) => x - y)
-    return prices.map(f => [money(f), ...both.map(v => v ? v.fines[f] || 0 : null)])
+    return prices(a,b).map(f => [money(Number(f)), ...both.map(v => v ? v.fines[f] || 0 : null)])
   }
-  return months.map((month,i) => [month, ...both.map(v => v?.monthly[i] ?? null)])
+  return months.map((month,i) => [month, ...both.map(v =>
+    !v ? null : amount === '' ? v.monthly[i] : v.byMonth[i][amount] ?? 0)])
 }
 
 export function difference(a, b) {
@@ -88,6 +94,18 @@ export function csvData(series, id) {
         result ? 'matched' : 'no matching code and description'])
     }
   }
+  return formatRows(rows)
+}
+
+export function breakdownCsv(data,id,unit,amount,from,to) {
+  const [code,label] = id === 'all' ? ['all','All offences'] : id.split('|')
+  return formatRows([
+    ['infraction_code','city_description','monthly_filter_cad',titles[unit],'tickets_'+from,'tickets_'+to],
+    ...data.map(([group,x,y]) => [code,label,amount,group,x ?? '',y ?? ''])
+  ])
+}
+
+function formatRows(rows) {
   const escape = cell => '"' + String(cell).replace(/^[=\-+@\t\r]/, "'$&").replaceAll('"', '""') + '"'
   return rows.map(row => row.map(escape).join(',')).join('\r\n') + '\r\n'
 }

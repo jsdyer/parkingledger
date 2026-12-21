@@ -28,12 +28,12 @@
     <div id="app" hidden>
       <section class="desk" aria-labelledby="question">
         <h2 id="question">How did ticketing change?</h2>
-        <div class="choices" id="quick"></div>
         <div class="controls">
           <label>Parking offence<select id="offence"></select></label>
           <label>Earlier year<select id="from"></select></label>
           <label>Later year<select id="to"></select></label>
         </div>
+        <div class="choices" id="quick"></div>
         <details class="find" id="finder">
           <summary>Find an offence by keyword or code</summary>
           <label>Search Toronto’s descriptions<input type="search" id="search" placeholder="Try hydrant, rush hour or 207" autocomplete="off"></label>
@@ -47,6 +47,7 @@
           <p id="caution">Set fines are amounts on tickets. How much the city collected is unknown.</p>
         </div>
         <div class="actions">
+          <a href="#details">Compare by month, hour or fine ↓</a>
           <button id="share">Copy comparison link</button>
           <a id="download" download="toronto-tickets.csv">Monthly CSV · All years</a>
           <a href="#sources">Check the sources</a>
@@ -71,8 +72,16 @@
             <button data-unit="hour" aria-pressed="false">Hour</button>
             <button data-unit="fine" aria-pressed="false">Fine</button>
           </div>
-          <p class="caption" id="detailInfo"></p>
+          <label id="fine-control">Monthly counts by set fine
+            <select id="amount"></select>
+          </label>
+          <p class="caption" id="detailInfo" aria-live="polite"></p>
           <table><thead id="labels"></thead><tbody id="breakdown"></tbody></table>
+          <div class="actions">
+            <a id="detailDownload" download>Download this table (CSV)</a>
+            <a id="viewLink">Link to this breakdown</a>
+            <a href="#question">Change offence or years ↑</a>
+          </div>
         </section>
         <div>
           <section class="paper" aria-labelledby="ranking">
@@ -103,7 +112,7 @@
     </section>
     <!-- common-use-links -->
     <nav aria-label="Related tools"><a href="https://coolcode.ca/metermath/">Estimate parking fees in other cities with Meter Math</a><a href="https://coolcode.ca/bikecounts/bike-share/">Explore Toronto bike share by hour</a></nav>
-    <aside>Filtering happens in this tab. Shared links include the offence and years. Search text stays on your device.</aside>
+    <aside>Filtering happens in this tab. Shared links include the offence, years and breakdown. Search text stays on your device.</aside>
   </main>
   <footer>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode</a> · {{ISSUE_LINK}}</footer>
 </body>

@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {indexLedger,key,projection,shortcuts,breakdown,difference,csvData,sum} from '../web/model.mjs'
+import {indexLedger,key,projection,shortcuts,breakdown,breakdownCsv,prices,difference,csvData,sum} from '../web/model.mjs'
 
 const load = name => JSON.parse(fs.readFileSync(new URL('../web/'+name,import.meta.url)))
 const source = load('data/ledger.json')
@@ -49,4 +49,18 @@ test('invalid distributions and duplicate categories are rejected', () => {
   data.years[0].groups.pop()
   first.hours[0]++
   assert.throws(()=>indexLedger(data))
+})
+
+test('monthly fine filters retain genuine zeroes, unmatched years and CSV context', () => {
+  assert.deepEqual(prices(year(2023),year(2024)),['30','50'])
+  const data = breakdown(year(2023),year(2024),'month','50')
+  assert.deepEqual(data[7],['Aug',0,23579])
+  assert.deepEqual(breakdown(null,year(2024),'month','30')[6],['Jul',null,26065])
+  assert.match(breakdownCsv(data,id,'month','50',2023,2024), /"50","Aug","0","23579"/)
+  for (const {all} of records) {
+    for (const amount of prices(null,all)) {
+      const rows = breakdown(null,all,'month',amount)
+      assert.equal(sum(rows.map(row => row[2])), all.fines[amount])
+    }
+  }
 })

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 238" fill="none">
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9da"/><stop offset="1" stop-color="#ffcd67"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#578a9b"/><stop offset="1" stop-color="#213847"/></linearGradient>
+    <pattern id="rows" width="10" height="9" patternUnits="userSpaceOnUse"><path d="M1 0v4m5 0v2" stroke="#fff1ab" stroke-width="2.7"/></pattern>
+    <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 1h5" stroke="#fbd373" stroke-width="1.6"/></pattern>
+    <pattern id="screen" width="6" height="6" patternUnits="userSpaceOnUse"><circle r="1.5" cx="2" cy="2" fill="#f09722"/></pattern>
+    <g id="tyre">
+      <circle r="23" fill="#152033"/><circle r="16" fill="#d9e4e0" stroke="#0c1924" stroke-width="2"/>
+      <circle r="11" stroke="#475768" stroke-width="4.5" stroke-dasharray="3 3.26"/>
+      <circle r="6" fill="#8293a1" stroke="#263448" stroke-width="1.6"/>
+      <path d="M-4 0a4 4 0 0 1 8 0" fill="#e6e7da"/>
+    </g>
+  </defs>
+  <circle cx="280" cy="113" r="101" fill="url(#sun)"/>
+  <path d="M33 167H173V71A130 130 0 0 0 33 167M381 127V48q71-4 94 79" fill="url(#screen)" opacity=".75"/>
+  <path d="M51 81h75m-31-9h66m214-49h65m-9 9h57M9 150h51m359-90h57" stroke="#fff4c6" stroke-width="3" stroke-linecap="round"/>
+  <!-- Lower downtown skyline and stadium -->
+  <path d="M36 181v-23h20v-36h25v33h24v-50h19V76h26v48h21v-16h20V70l21-12v68h24V92h24v38h43v-30h16V74h24v49h27V79h42v25h26v40h23v-38h17v43h17v32Z" fill="#ee913d"/>
+  <path d="M115 112h10V82h20v40h-30zM191 83h20v33h-20zM325 78h18v50h-18zM373 85h36v50h-36zM461 108h16v43h-16z" fill="url(#lines)"/>
+  <path d="M54 178V99h13v-6h12v6h7v42h19v-26h37v31h20V80h17v41h20V89h27v59h20v-13h93v-33h26v11h12V89h18v30h18v-15h22V74h16v65h26v13h11v26Z" fill="#577775"/>
+  <path d="M56 104h30v54H56zM106 117h33v42h-33zM164 85h15v41h-15zM202 90h22v34h-22zM342 104h22v29h-22zM379 90h16v38h-16zM439 79h10v66h-10zM417 109h14v47h-14z" fill="url(#rows)"/>
+  <path d="M30 180h465l-20-26h-40v-17h-33v-9h-26v7h-15q-17-22-50-22t-50 22h-29v-9h-20v23h-37v-6h-26v14h-36v-13H86v29z" fill="#284652"/>
+  <path d="M277 127q14-14 34-14t37 14m-21 1q-10-19-20-20" stroke="#fbeabb" stroke-width="2"/>
+  <!-- CN Tower -->
+  <path d="M270 5v44" stroke="#29394a" stroke-width="1.8"/>
+  <path d="M270 20v5m0 6v6" stroke="#bf3e27" stroke-width="3"/>
+  <path d="M267 42h6l2 25 10 2-1 7-9 5 9 67h-28l9-67-9-5-1-7 10-2Z" fill="#223d49"/>
+  <path d="M258 73h24m-18 4h12m-8-33h4" stroke="#f7dc89" stroke-width="2"/>
+  <path d="m270 82 1 35h-5z" fill="#d5cc9b"/>
+  <path d="M158 35q6-2 11 4 4-7 10-6m-4 16q5-1 8 3 3-4 7-4m149-8q8-2 13 5 5-7 11-6" stroke="#24394b" stroke-width="2" stroke-linecap="round"/>
+  <!-- Street -->
+  <path d="M19 174h475l19 10H7z" fill="#ffecbd"/>
+  <path d="M7 184h506v7H7Z" fill="#7e8076"/>
+  <path d="M7 190h506v26l-70 10H55L7 211Z" fill="#2c3e4d"/>
+  <path d="M39 211h55m330 0h57m-384-7v9m325-9v9" stroke="#fff1c9" stroke-width="3"/>
+  <path d="M146 226h137m-83 7h65m45-7h76" stroke="#203348" stroke-linecap="round" stroke-width="2"/>
+  <!-- Parking sign -->
+  <path d="M74 59v119" stroke="#1c3040" stroke-width="9"/><path d="M73 65v109" stroke="#b8cfca" stroke-width="2"/>
+  <rect x="39" y="28" width="69" height="83" rx="5" fill="#fffff1" stroke="#172d3a" stroke-width="3"/>
+  <path d="M68 77V46h11a11 11 0 1 1 0 22H74v9Zm6-24v8h5a4 4 0 0 0 0-8Z" fill="#172d3a" fill-rule="evenodd"/>
+  <circle cx="73.5" cy="61" r="24.5" stroke="#ca342c" stroke-width="6"/>
+  <path d="m56 43 35 36" stroke="#ca342c" stroke-width="5.5"/>
+  <path d="M54 98h37l-7-6m7 6-7 6" stroke="#172d3a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Parked hatchback, ticket tucked under wiper -->
+  <ellipse cx="259" cy="200" rx="152" ry="9" fill="#111f2a"/>
+  <path d="M114 185q-5-12 2-30l6-8q8-4 51-9l48-38q10-6 28-6h81q20 0 29 6l34 37 5 40-15 13H127Z" fill="#dc4229" stroke="#19283a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M126 148q18-4 52-7l48-38 98-1 33 3 31 33H184l-53 14z" fill="#ff8054"/>
+  <path d="m187 137 40-32q4-3 23-3h80q18 0 23 5l26 30Z" fill="url(#glass)" stroke="#152535" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m228 105-27 30h26l32-31zm83 0-29 30h10l29-30zm28 0-28 30h19l22-26" fill="#adcecb" opacity=".6"/>
+  <path d="m221 108-6 27m63-31-4 31m63-31 8 31" stroke="#132636" stroke-width="6"/>
+  <path d="M120 155h271v6H120z" fill="#ba3025"/><path d="M149 176h203" stroke="#921c1e" stroke-width="7"/>
+  <path d="M199 189v-48h143v10m-67-10-4 46" stroke="#8e2926" stroke-width="1.5"/>
+  <path d="M247 149h16m49 0h16" stroke="#291f27" stroke-width="3" stroke-linecap="round"/>
+  <path d="M248 148h13m52 0h13" stroke="#ffdfa2" stroke-width="1.5"/>
+  <path d="M114 159q2-8 9-8h13l-5 11h-16z" fill="#fff2b1" stroke="#27334a" stroke-width="2"/>
+  <path d="M389 144h-9v14h13z" fill="#752230" stroke="#291f27" stroke-width="2"/>
+  <path d="M111 171h20v9h-21zm271 1h18v8h-18Z" fill="#283549"/>
+  <path d="M199 182h120" stroke="#fc8359" stroke-width="2"/>
+  <path d="M137 186v-5a29 29 0 0 1 58 0v7h127v-7a29 29 0 0 1 58 0v6" fill="#121e2b" stroke="#172739" stroke-width="4"/>
+  <use href="#tyre" x="166" y="181"/><use href="#tyre" x="351" y="181"/>
+  <path d="M209 131h-9q-4 0-4 4t4 4h14v-4z" fill="#131f32"/>
+  <g transform="translate(12 -2)">
+  <path d="m160 126 15-19 17 14-14 18Z" fill="#fffde7" stroke="#203449" stroke-width="2"/>
+  <path d="M175 112l12 10" stroke="#ca342c" stroke-width="3"/>
+  <path d="M172 117l8 7m-11-3 10 9" stroke="#4b555d" stroke-width="1.5"/>
+  <path d="M154 108l-9-8m19-1-5-12m-12 31-12-1" stroke="#fffcda" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

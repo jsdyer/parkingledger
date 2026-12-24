@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 Choose Unpaid parking machine and compare 2023 with 2025. Switch to Fine and select 2024 to see how many tickets carried each amount during the change from $30 to $50.
+Tap the 800 Richards Street sign. It had 17,625 entries in 2025. Compare 2026 with 2025 to see the same nine months in each year, then pick a month to compare bylaw sections.
 <!-- /coolcode:guide -->
 
 ## Reading a result
@@ -59,3 +60,15 @@ python3 -m http.server --directory dist 8000
 Open http://localhost:8000/ for a local preview. The smoke test uses a project subpath and checks mobile and desktop widths. CHROME_BIN can specify an existing Chromium. Keep dist and browser-checks out of commits.
 
 Publish tested changes to main with Pages set to GitHub Actions. Verify the live ledger, shared links, CSV and catalogue metadata. Follow the [CoolCode lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md), sync the practical guide in the hub with python3 scripts/sync_guides.py --tool parkingledger, regenerate catalogue outputs and confirm the published count and date in the data integrity monitor.
+
+## [Vancouver · Street signs · 2020 to September 2026](https://coolcode.ca/parkingledger/#vancouver)
+
+Contains information licensed under the [Open Government Licence – Vancouver](https://opendata.vancouver.ca/pages/licence/). The [completed archive](https://opendata.vancouver.ca/explore/dataset/parking-tickets-2020-2025/) supplies 2,472,917 records and the [separate current file](https://opendata.vancouver.ca/explore/dataset/parking-tickets/) adds 357,691 entries through September 30, 2026. Search 13,650 distinct street and block pairs. The city aggregates to 100-block units. This is the Parking Operations and Enforcement branch, including water tickets and excluding tickets issued by the police. Test rows are possible. Each recorded entry counts once. Neither current status, parking exposure, payment nor ticketing risk can be inferred.
+
+Rank the exact street and block labels within each year's available period. Ties sort by street then block. Clicking a month filters both years to that month. Comparisons use the shared calendar months only, so 2026 versus 2025 at 800 Richards St compares 13,227 entries with 13,293. Group offences by bylaw and section. Some years have blank or inconsistent description text. For orientation the label uses the most common nonempty wording for each code across both downloads (alphabetical tiebreak). A missing block-year or code contributes zero recorded entries for that scope. Unpublished months remain unavailable.
+
+### Expand or customize the Vancouver view
+
+Run `python3 scripts/vancouver.py /path/to/parking-tickets-2020-2025.csv /path/to/parking-tickets.csv` or omit paths to download both exports. Check the separate quarterly file before adding a period. Verify each CSV’s SHA-256, annual totals, schema, coverage and last published month against the official index. A new ordering or revised record requires review. Update `scripts/vancouver.json` with the reviewed source pins and new capture date. Give each file mutually exclusive years, keeping incomplete periods in their own entry. Set the initial years, number of signs and search results per page in defaults. Rerun the script and keep the old dated files. The new JSON index links blocks by array position to numbered files of monthly counts and bylaw/section arrays. Ticket IDs are used only to test uniqueness. The browser fetches the index and just the selected block’s group. Update the index URL in `web/vancouver.mjs`, linked data, coverage, guide and regression tests, then run the test and publication steps above. This additional review does not affect Toronto's archive checks.
+
+Original [publisher record](https://opendata.vancouver.ca/explore/dataset/parking-tickets-2020-2025/) and [download](https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/parking-tickets-2020-2025/records?select=block%2Cstreet%2Ccount%28%2A%29%20as%20n&group_by=block%2Cstreet&order_by=n%20desc&where=year%3D2025&limit=10). This is a separate, reviewed edition, with no change to the primary tool's refresh cadence. Selections stay in this tab unless you share the generated link.

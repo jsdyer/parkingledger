@@ -1,0 +1,34 @@
+{
+  "captured": "2026-12-24",
+  "defaults": {
+    "year": 2025,
+    "compare": 2024,
+    "limit": 10,
+    "resultsPerPage": 36
+  },
+  "sources": [
+    {
+      "id": "parking-tickets-2020-2025",
+      "file": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/parking-tickets-2020-2025/exports/csv",
+      "sha256": "74abd65ef4007900edc2af3f867ed5a8736d812959c98365fe882fc7990bf268",
+      "counts": {
+        "2020": 338971,
+        "2021": 406439,
+        "2022": 406130,
+        "2023": 424371,
+        "2024": 444682,
+        "2025": 452324
+      },
+      "lastMonth": 12
+    },
+    {
+      "id": "parking-tickets",
+      "file": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/parking-tickets/exports/csv",
+      "sha256": "34fbd310c7672fccda2b93c0a2512b9b1311f8577e0d187e7fc9cf3c9005b8bb",
+      "counts": {
+        "2026": 357691
+      },
+      "lastMonth": 9
+    }
+  ]
+}

@@ -1,13 +1,17 @@
 {
   "id": "parkingledger",
   "title": "Parking Ledger",
-  "description": "Compare Toronto parking tickets by year, month, hour and offence. See how fines changed and download the figures.",
+  "description": "Compare Toronto tickets by offence and listed fine or search Vancouver blocks by month, year and bylaw section.",
   "category": "places",
   "tags": [
     "Toronto",
     "parking",
     "fines",
-    "history"
+    "history",
+    "Vancouver parking tickets",
+    "Richards Street",
+    "Canada Place",
+    "street blocks"
   ],
   "icon": "receipt-text",
   "url": "/parkingledger/",
@@ -16,7 +20,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "City of Toronto parking ticket records for 2008–2025, grouped by offence and time.",
+    "detail": "City of Toronto ticket records for 2008–2025 and separate City of Vancouver block counts from 2020 through September 2026.",
     "cadence": "Fixed annual editions reviewed manually.",
     "probes": [
       {

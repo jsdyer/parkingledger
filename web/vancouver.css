@@ -1,0 +1,55 @@
+#vancouver{--tone:#005849;--paper:#fffdf2;--ink:#142b3d;isolation:isolate;margin:1.6rem 0;scroll-margin-top:1rem;padding:clamp(.88rem,3vw,2rem);color:var(--ink);background:var(--paper);border-radius:1.25rem;line-height:1.5;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#vancouver [hidden]{display:none!important}
+#vancouver .study-byline{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--tone);font-size:.78rem}
+#vancouver h2{margin:.3rem 0 .65rem;color:var(--ink);font-size:clamp(1.45rem,3.5vw,2.1rem);letter-spacing:-.035em;line-height:1.12}
+#vancouver p{margin:.65rem 0;max-width:80ch}
+#vancouver a{color:var(--tone);text-decoration:underline;text-underline-offset:3px}
+#vancouver :is(button,select,input){min-width:0;max-width:100%;font:inherit;color:inherit;accent-color:var(--tone);min-height:44px}
+#vancouver :is(select,input:not([type=range])){background:#fff;color:var(--ink);padding:.45rem;border:1px solid currentColor;border-radius:.48rem;display:block;width:100%;font-size:1rem;font-weight:500}
+#vancouver button{cursor:pointer;background:var(--tone);color:white;font-weight:750;border:2px solid transparent;border-radius:.68rem;padding:.55rem 1rem;width:auto;line-height:1.3;box-shadow:none}
+#vancouver button:disabled{opacity:.65;cursor:default}
+#vancouver button:enabled:hover{filter:brightness(.93);text-decoration:underline}
+#vancouver :focus-visible{outline:3px solid #b82452;outline-offset:3px}
+#vancouver label{display:block;min-width:0;font-weight:700}
+#vancouver .study-foot{border-top:1px solid currentColor;padding-top:.8rem;margin-top:1.4rem;font-size:.92rem}
+#vancouver summary{cursor:pointer;font-weight:750}
+@media print{#vancouver{background:white;color:#111;box-shadow:none}.study-jump{display:none!important}}
+#vancouver{border:2px solid #19384b;box-shadow:0 6px #19384b}
+#vancouver h3{font-size:1.25rem;line-height:1.2;margin:1.15rem 0 .65rem}
+#vancouver h4{font-size:1.08rem;margin:.3rem 0 .5rem}
+#vancouver .street-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:.7rem;align-items:end}
+#vancouver #vancouver-search{cursor:text}
+#vancouver #vancouver-found{margin-top:.48rem}
+#vancouver #vancouver-results{display:flex;flex-wrap:wrap;gap:.42rem;max-height:13rem;overflow:auto;padding:.32rem}
+#vancouver #vancouver-results:empty{display:none}
+#vancouver #vancouver-results button{padding:.38rem .7rem}
+#vancouver #vancouver-signs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;background:#cfe5ee;padding:.85rem;border-radius:1rem}
+#vancouver #vancouver-signs button{position:relative;padding:.58rem .4rem;min-height:5rem;border:3px solid #153b45;border-radius:.42rem;box-shadow:inset 0 0 0 2px #fff,0 2px #173a45;letter-spacing:.015em}
+#vancouver #vancouver-signs button:before,#vancouver #vancouver-signs button:after{position:absolute;content:"";width:.32rem;height:.32rem;background:#cfdfdf;border-radius:50%;top:.56rem;left:.48rem}
+#vancouver #vancouver-signs button:after{left:auto;right:.48rem}
+#vancouver #vancouver-signs button[aria-pressed=true],#vancouver #vancouver-clear[aria-pressed=true]{background:#ffd05e;color:#152936}
+#vancouver #vancouver-signs b{display:block;font-size:1.03rem}
+#vancouver #vancouver-signs span{display:block;font-size:.86rem}
+#vancouver #vancouver-street{font-size:1.55rem}
+#vancouver #vancouver-compare{font-size:1.13rem;font-weight:700}
+#vancouver .street-sides{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start;margin-bottom:.8rem}
+#vancouver .street-sides>div{min-width:0}
+#vancouver #vancouver-months button{padding:.35rem;width:100%;background:#f0eedf;margin-top:.34rem;display:grid;grid-template-columns:2.1rem 1fr;color:var(--ink);align-items:center;gap:.4rem;text-align:left;font-size:.92rem}
+#vancouver #vancouver-months button[aria-pressed=true]{border-color:#203a4f;background:#ffedbc}
+#vancouver #vancouver-months button>span{display:grid;gap:3px}
+#vancouver #vancouver-months button span span{display:grid;grid-template-columns:1fr 3.4rem;text-align:right;gap:.5rem;align-items:center;line-height:1.14}
+#vancouver #vancouver-months i{height:.78rem;border-radius:0 3px 3px 0;background:#007362}
+#vancouver #vancouver-months span+span i{background:#824887}
+#vancouver #vancouver-offences{max-height:39rem;overflow:auto;background:#f0eedf;padding:.68rem;border-radius:.65rem}
+#vancouver #vancouver-offences p{margin:.3rem 0 .65rem;padding:.25rem 0 .64rem;border-bottom:1px solid #92a9ad;line-height:1.4}
+#vancouver #vancouver-offences p b{display:block}
+#vancouver #vancouver-offences p span{display:block;font-size:.87rem}
+#vancouver #vancouver-offences p:last-child{border:none;margin:0}
+#vancouver #vancouver-legend span{font-weight:750}
+#vancouver #vancouver-legend span:first-child{color:#006256}
+#vancouver #vancouver-legend span+span{color:#73407b}
+@media(max-width:850px){#vancouver #vancouver-signs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){#vancouver .street-filters{grid-template-columns:1fr 1fr}#vancouver .street-filters label:last-child{grid-column:1/-1}#vancouver #vancouver-signs{grid-template-columns:repeat(2,minmax(0,1fr));gap:.47rem;padding:.55rem}#vancouver #vancouver-signs b{font-size:.87rem}#vancouver .street-sides{grid-template-columns:1fr}#vancouver #vancouver-months{max-height:15.4rem;overflow:auto;padding:4px}#vancouver #vancouver-offences{max-height:20rem}}
+
+a.study-jump{display:inline-block;padding:.55rem 1rem;margin:.4rem 0;border-radius:.6rem;font-weight:750;color:#14283a;background:#ffe186;text-decoration:underline;text-underline-offset:3px;line-height:1.35;max-width:100%}
+a.study-jump:hover{background:#ffcb5c;color:#14283a}

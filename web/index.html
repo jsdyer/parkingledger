@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
+  <link rel="stylesheet" href="./vancouver.css">
+  <script type="module" src="./vancouver.mjs"></script>
 </head>
 <body data-tool-id="{{TOOL_ID}}">
   <a class="skip" href="#main">Skip to content</a>
@@ -21,13 +23,14 @@
         <h1>{{TITLE}}</h1>
         <p class="intro">{{DESCRIPTION}}</p>
         {{COMMITMENTS}}
+        <a class="study-jump" href="#vancouver">Vancouver · Find your block ↓</a>
       </div>
     </div>
     <noscript><p>Enable JavaScript for the comparison, or download the source archives below.</p></noscript>
     <p role="status" id="notice">Checking ticket totals…</p>
     <div id="app" hidden>
       <section class="desk" aria-labelledby="question">
-        <h2 id="question">How did ticketing change?</h2>
+        <h2 id="question">How did ticketing change in Toronto?</h2>
         <div class="controls">
           <label>Parking offence<select id="offence"></select></label>
           <label>Earlier year<select id="from"></select></label>
@@ -98,8 +101,46 @@
         </div>
       </div>
     </div>
+    <section id="vancouver" aria-labelledby="vancouver-title">
+  <span class="study-byline">Vancouver · Street signs · 2020 to September 2026</span>
+  <h2 id="vancouver-title">Which Vancouver blocks had the most tickets?</h2>
+  <p>Start with the busiest blocks or find a street. Pick a sign to see its monthly counts and bylaw sections. Each entry records issuance. The counts cannot tell you the odds of a ticket or how much was paid.</p>
+  <div class="street-filters">
+    <label>Rank blocks in<select id="vancouver-year"></select></label>
+    <label>Compare with<select id="vancouver-base"></select></label>
+    <label>Search by block or street<input type="search" id="vancouver-search" placeholder="Try 900 Canada Place" autocomplete="off"></label>
+  </div>
+  <div id="vancouver-found" role="status"></div>
+  <div id="vancouver-results"></div>
+  <h3 id="vancouver-head">Top blocks</h3>
+  <div id="vancouver-signs"></div>
+  <div id="vancouver-status" role="status"></div>
+  <div id="vancouver-view" hidden>
+    <h3 id="vancouver-street" tabindex="-1"></h3>
+    <p id="vancouver-compare"></p>
+    <div class="street-sides">
+      <div><h4>Pick a month</h4><p id="vancouver-legend"></p><button id="vancouver-clear">All shared months</button>
+        <div id="vancouver-months"></div>
+      </div>
+      <div><h4 id="vancouver-scope">Bylaw and section</h4><p id="vancouver-count"></p>
+        <div id="vancouver-offences"></div>
+      </div>
+    </div>
+    <p id="vancouver-record"></p>
+    <p><a id="vancouver-download" download>Download monthly counts by code (CSV)</a> · <a id="vancouver-local">Selected block’s group (JSON)</a></p>
+  </div>
+  <details><summary>How to read the signs</summary>
+    <p>Signs rank each selected year’s available months. The two-year detail uses only the months published for both years. A zero means no entries in the file for that combination. Search uses the city’s block numbers and abbreviated street names.</p>
+    <p>Open a City query above to group the selected street, block and entry dates by bylaw and section. Some infraction descriptions are missing or vary. We show the most frequent nonblank wording for each code from the combined files.</p>
+    <p>The branch includes water tickets and excludes police-issued tickets. Test entries are possible. These records cannot confirm what happened after issuance. See the <a href="https://opendata.vancouver.ca/explore/dataset/parking-tickets-2020-2025/">2020–25 archive</a> and <a href="https://opendata.vancouver.ca/explore/dataset/parking-tickets/">current file</a>, which can change after our capture.</p>
+    <p>Contains information licensed under the <a href="https://opendata.vancouver.ca/pages/licence/">Open Government Licence – Vancouver</a>.</p>
+  </details>
+  <p id="vancouver-error" role="alert" hidden></p>
+  <div class="study-foot"><a id="vancouver-link" href="#vancouver">Link to this view</a> · <a href="https://opendata.vancouver.ca/explore/dataset/parking-tickets-2020-2025/">City of Vancouver source</a> · <a href="./vancouver-2026-12-24.json">Local data (JSON)</a> · Captured 24 Dec 2026</div>
+  <noscript><p>Enable JavaScript to play. Tap the 800 Richards Street sign. It had 17,625 entries in 2025. Compare 2026 with 2025 to see the same nine months in each year, then pick a month to compare bylaw sections.</p></noscript>
+</section>
     <section id="sources" class="paper">
-      <h2>What’s in the ledger?</h2>
+      <h2>What’s in the Toronto ledger?</h2>
       <p id="coverage"></p>
       <p>The <a href="https://open.toronto.ca/dataset/parking-tickets/">City of Toronto’s annual files</a> exclude incomplete city records. Each published ticket row counts once. The comparison matches both the code and the wording, ignoring case and outer spaces. Changed wording starts a separate series.</p>
       <p>Amounts are Canadian dollars at the time. For a current ticket, see <a href="https://www.toronto.ca/services-payments/tickets-fines-penalties/parking-violations/about-parking-violations/">Toronto’s parking violation guidance</a>.</p>

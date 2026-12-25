@@ -14,6 +14,7 @@ export function indexLedger(data) {
       const k = key(item)
       const count = sum(item.hours)
       if (groups.has(k) || item.hours.length !== 25 || item.months.length !== 12 ||
+          item.hours.some(n => !Number.isSafeInteger(n) || n < 0) ||
           !Number.isSafeInteger(count) || count <= 0 ||
           sum(item.months.map(month => sum(Object.values(month)))) !== count)
         throw Error('Unbalanced offence total')
@@ -105,7 +106,7 @@ export function breakdownCsv(data,id,unit,amount,from,to) {
   ])
 }
 
-function formatRows(rows) {
+export function formatRows(rows) {
   const escape = cell => '"' + String(cell).replace(/^[=\-+@\t\r]/, "'$&").replaceAll('"', '""') + '"'
   return rows.map(row => row.map(escape).join(',')).join('\r\n') + '\r\n'
 }

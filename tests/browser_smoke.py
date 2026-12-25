@@ -16,6 +16,77 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_ticket_clock(page, url):
+    expect(page.locator('#dialBars line')).to_have_count(24)
+    expect(page.locator('#dialCount')).to_have_text('157,398')
+    expect(page.locator('#totalB')).to_have_text('17,209')
+    expect(page.locator('#verdict')).to_contain_text('9.1×')
+    expect(page.locator('#clockAll tr')).to_have_count(24)
+    expect(page.locator('#clockSource')).to_contain_text('422')
+    expect(page.locator('#clockFilter')).to_contain_text('1200–1259')
+    expect(page.locator('#clockRows tr')).to_have_count(5)
+    page.locator('#dialBars text').first.click()
+    expect(page.locator('#hourA')).to_have_value('0')
+    page.locator('#scrubber').press('ArrowRight')
+    expect(page.locator('#hourA')).to_have_value('1')
+    page.click('#play')
+    expect(page.locator('#hourA')).to_have_value('2')
+    page.click('#play')
+    page.select_option('#clockYear','2008')
+    expect(page.locator('#clockSource')).to_contain_text('2008 ZIP')
+    page.select_option('#clockYear','2025')
+    page.click('#rush')
+    expect(page.locator('#leadersNow')).to_contain_text('Stopping during rush hour led at 4 pm')
+    expect(page.locator('#clockRows tr').first).to_contain_text('20,631')
+    page.click('#swap')
+    expect(page.locator('#clockRows tr').first).to_contain_text('27,457')
+    page.click('#moreRanks')
+    assert page.locator('#clockRows tr').count() > 5
+    with page.expect_download() as file:
+        page.click('#rankCsv')
+    assert '"2025","403","STOP-SIGNED HIGHWAY-RUSH HOUR","27457","15551"' in file.value.path().read_text()
+    page.locator('#clockRows button').first.click()
+    expect(page.locator('#chosen')).to_contain_text('403')
+    expect(page.locator('#breakdown tr')).to_have_count(25)
+    expect(page.locator('#breakdown tr').nth(16)).to_contain_text('27,457')
+    page.click('#copyHours')
+    expect(page.locator('#clockCopied')).to_contain_text('link')
+    page.goto(page.locator('#quickLink').get_attribute('href'))
+    expect(page.locator('#hourA')).to_have_value('16')
+    expect(page.locator('#hourB')).to_have_value('15')
+    page.click('#extremes')
+    page.set_viewport_size({'width': 320, 'height': 700})
+    page.goto(page.locator('#quizLink').get_attribute('href'))
+    expect(page.locator('#clockGame')).to_be_visible()
+    expect(page.locator('#guessA')).to_have_text('12 pm – 1 pm')
+    expect(page.locator('#quizResult')).to_be_empty()
+    page.click('#guessA')
+    expect(page.locator('#quizScore')).to_contain_text('1 of 1 correct')
+    expect(page.locator('#quizResult')).to_contain_text('1200–1259 and 2300–2359')
+    for _ in range(4):
+        page.click('#nextRound')
+        page.click('#guessB')
+    expect(page.locator('#quizScore')).to_contain_text('Final score')
+    page.click('#nextRound')
+    expect(page.locator('#quizScore')).to_contain_text('0 correct')
+    page.click('#guessA')
+    page.click('#seeRound')
+    expect(page.locator('#clockGame')).to_be_hidden()
+    page.click('#fastQuiz')
+    page.keyboard.press('Escape')
+    expect(page.locator('#clockGame')).to_be_hidden()
+    for width in (320, 390, 720, 735, 820, 1280):
+        page.set_viewport_size({'width': width, 'height': 844})
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), width
+    page.goto(url + '?code=207&from=2023&to=2024&fine=50#details')
+    expect(page.locator('#breakdown')).to_contain_text('23,579')
+    page.goto(url + '?clock=2025&hour=12&vs=23&quiz=1')
+    page.click('#guessB')
+    expect(page.locator('#quizScore')).to_contain_text('0 of 1 correct')
+    page.click('#seeRound')
+    expect(page.locator('#totalA')).to_have_text('157,398')
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
@@ -89,6 +160,8 @@ def main():
                 for width in (390, 320, 768, 821, 1280):
                     page.set_viewport_size({"width": width, "height": 844})
                     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), width
+                page.goto(url)
+                check_ticket_clock(page, url)
                 page.route("**/ledger.json", lambda route: route.fulfill(json={"count":0,"years":[]}))
                 page.goto(url)
                 expect(page.locator("#notice")).to_contain_text("could not be verified")

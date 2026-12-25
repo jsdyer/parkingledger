@@ -1,3 +1,4 @@
+import {mountClock} from './clock.mjs'
 import {key,indexLedger,projection,sum,money,shortcuts,csvData,breakdown,breakdownCsv,prices,titles,difference} from './model.mjs'
 
 const $ = id => document.getElementById(id)
@@ -269,9 +270,25 @@ async function start() {
   evidence(data)
   render()
   $('app').hidden = false
+  function drill(id,year) {
+    const base = Math.max(years[0],year-config.baselineYearsBack)
+    from.value = base
+    to.value = Math.max(year,base+1)
+    unit = 'hour'
+    amount = ''
+    select(id)
+    $('details').focus({preventScroll:true})
+    $('details').scrollIntoView({block:'start'})
+  }
+  // Keep links to the original Toronto comparison opening directly on its controls.
+  if (!params.has('clock') && ['code','from','to','fine','unit'].some(k => params.has(k))) {
+    $('app').append($('clock'))
+  }
+  mountClock(records,config.clock,params,names,drill)
   $('notice').textContent = warning
   $('notice').hidden = !warning
-  if (location.hash === '#details') $('details').scrollIntoView({block:'start'})
+  const target = location.hash.slice(1)
+  if (['details','question','clock','clockTitleRows','sources','vancouver'].includes(target)) $(target).scrollIntoView({block:'start'})
 }
 start().catch(error => {
   console.error(error)

@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>Toronto parking ticket history by offence and fine · CoolCode</title>
+  <title>Toronto parking tickets by hour and fine, Vancouver by block · CoolCode</title>
   <link rel="icon" href="./sign.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./clock.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
   <link rel="stylesheet" href="./vancouver.css">
@@ -23,12 +24,107 @@
         <h1>{{TITLE}}</h1>
         <p class="intro">{{DESCRIPTION}}</p>
         {{COMMITMENTS}}
-        <a class="study-jump" href="#vancouver">Vancouver · Find your block ↓</a>
+        <nav class="ledger-nav" aria-label="Parking tools">
+          <a href="#clock">Clock</a>
+          <a href="#question">Fines &amp; history</a>
+          <a href="#vancouver">Vancouver</a>
+          <button id="fastQuiz" hidden>Play quiz</button>
+        </nav>
       </div>
     </div>
     <noscript><p>Enable JavaScript for the comparison, or download the source archives below.</p></noscript>
     <p role="status" id="notice">Checking ticket totals…</p>
     <div id="app" hidden>
+      <section id="clock" aria-labelledby="clockTitle">
+        <div class="clock-face">
+          <div class="clock-head">
+            <div class="clock-top">
+              <strong class="kicker">Toronto · Ticket Clock</strong>
+              <select aria-label="Ticket Clock year" id="clockYear"></select>
+            </div>
+            <h2 id="clockTitle">When do tickets pile up?</h2>
+          </div>
+          <div class="dial-panel">
+            <svg id="dial" viewBox="-174 -174 348 348" aria-hidden="true">
+              <circle r="139" class="dial-guide"/>
+              <circle r="106" class="dial-guide"/>
+              <g id="dialBars"></g>
+              <circle r="71" class="dial-core"/>
+              <text y="-35" id="dialTime"></text>
+              <text y="-2" id="dialCount"></text>
+              <text y="17" class="dial-unit">TICKETS</text>
+              <text y="40" id="dialRank"></text>
+            </svg>
+            <div class="scrub">
+              <button id="play">▷ Play day</button>
+              <input type="range" id="scrubber" min="0" max="23" step="1" aria-label="First hour on the Ticket Clock">
+            </div>
+            <p>Tap the dial or drag the slider. Longer bars mean more tickets.</p>
+          </div>
+          <div class="clock-readout">
+            <div class="match" aria-label="Ticket totals by hour">
+              <div>
+                <select id="hourA" aria-label="First hour"></select>
+                <div class="meter"><div id="meterA"></div></div>
+                <strong id="totalA"></strong>
+              </div>
+              <div>
+                <select id="hourB" aria-label="Comparison hour"></select>
+                <div class="meter"><div id="meterB"></div></div>
+                <strong id="totalB"></strong>
+              </div>
+            </div>
+            <div id="verdict" aria-live="polite" aria-atomic="true"></div>
+            <p id="leadersNow"></p>
+            <div class="choices clock-plays">
+              <button id="rush">Rush hour</button>
+              <button id="extremes">Peak vs. low</button>
+              <button id="guess">Play the quiz</button>
+            </div>
+            <p class="clock-note">All offences across the year, by Toronto time. These counts can’t tell you your odds of a ticket.</p>
+            <p class="clock-note"><a href="#clockTitleRows">Offence breakdown ↓</a> · <a id="clockZip">City ZIP</a> · <a id="quickLink">Link to hours</a></p>
+          </div>
+        </div>
+        <div class="paper clock-evidence">
+          <div class="clock-top">
+            <h2 id="clockTitleRows" tabindex="-1"></h2>
+            <button id="swap">⇄ Swap hours</button>
+          </div>
+          <p class="caption">Offences recorded in either hour, ranked by the first hour’s count. Choose one to trace it across years.</p>
+          <table id="clockTable" aria-labelledby="clockTitleRows">
+            <thead><tr><th scope="col">City offence</th><th scope="col" id="colA"></th><th scope="col" id="colB"></th></tr></thead>
+            <tbody id="clockRows"></tbody>
+          </table>
+          <div class="actions">
+            <button id="moreRanks" aria-expanded="false" aria-controls="clockRows"></button>
+            <a id="rankCsv" download>Offence counts (CSV)</a>
+            <button id="copyHours">Copy comparison link</button>
+            <a id="quizLink">Challenge a friend</a>
+          </div>
+          <div id="clockCopied" role="status"></div>
+          <p class="caption"><span id="clockSource"></span> <span id="clockFilter"></span></p>
+          <details>
+            <summary>Check all 24 hours and the source files</summary>
+            <p id="clockMethod"></p>
+            <p>Each bar measures the total from the start of the hour up to the next one, across every date in the file. The longest bar is the busiest hour. Equal counts share a rank. Offences keep the city’s code and description together, so a code with more than one wording can appear twice.</p>
+            <p><a href="./data/ledger.json" download>Local aggregates and checksums (JSON)</a> · <a href="#sources">All Toronto sources</a></p>
+            <table aria-label="All Toronto tickets by hour"><thead><tr><th>Hour</th><th>Rank</th><th>Tickets</th></tr></thead><tbody id="clockAll"></tbody></table>
+          </details>
+        </div>
+        <dialog id="clockGame" aria-labelledby="guessTitle">
+          <button id="exitQuiz" aria-label="Close quiz">×</button>
+          <div class="kicker" id="quizYear"></div>
+          <h2 id="guessTitle" tabindex="-1">Which hour had more tickets?</h2>
+          <p id="quizScore"></p>
+          <div id="choicesQuiz"><button id="guessA"></button><button id="guessB"></button></div>
+          <div id="quizResult" role="status"></div>
+          <div class="choices">
+            <button id="nextRound" hidden>Next round →</button>
+            <button id="seeRound" hidden>Explore these hours</button>
+          </div>
+          <p class="caption">Toronto’s annual totals by hour. One point per correct guess. Scores stay in this tab.</p>
+        </dialog>
+      </section>
       <section class="desk" aria-labelledby="question">
         <h2 id="question">How did ticketing change in Toronto?</h2>
         <div class="controls">
@@ -153,7 +249,7 @@
     </section>
     <!-- common-use-links -->
     <nav aria-label="Related tools"><a href="https://coolcode.ca/metermath/">Estimate parking fees in other cities with Meter Math</a><a href="https://coolcode.ca/bikecounts/bike-share/">Explore Toronto bike share by hour</a></nav>
-    <aside>Filtering happens in this tab. Shared links include the offence, years and breakdown. Search text stays on your device.</aside>
+    <aside>Filtering happens in this tab. Links can share a pair of hours, an offence history or a Vancouver block. Search text stays on your device.</aside>
   </main>
   <footer>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode</a> · {{ISSUE_LINK}}</footer>
 </body>

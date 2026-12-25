@@ -3,9 +3,18 @@
 [Compare Toronto parking tickets](https://coolcode.ca/parkingledger/) by year, offence, hour, month or listed fine. This browser tool uses a fixed local snapshot. Opening the page downloads aggregate figures only. There is no account, API key, GPS lookup or visitor upload.
 
 <!-- coolcode:guide -->
-Choose Unpaid parking machine and compare 2023 with 2025. Switch to Fine and select 2024 to see how many tickets carried each amount during the change from $30 to $50.
-Tap the 800 Richards Street sign. It had 17,625 entries in 2025. Compare 2026 with 2025 to see the same nine months in each year, then pick a month to compare bylaw sections.
+Play the Ticket Clock quiz or try Rush hour. In 2025, unpaid parking machines led at 3 pm and rush-hour stops led at 4 pm. Pick an offence to trace its history. In Vancouver, choose 800 Richards Street and compare the same nine months of 2025 and 2026.
 <!-- /coolcode:guide -->
+
+## Ticket Clock
+
+[Try the five-round quiz](https://coolcode.ca/parkingledger/?clock=2025&hour=12&vs=23&quiz=1) or [open the hourly comparison](https://coolcode.ca/parkingledger/?clock=2025&hour=12&vs=23). Tap or drag the 24-hour dial, use the slider with arrow keys, play one full day or set either hour directly. Choose any annual file from 2008 to 2025. Every tick pools that local hour across the whole year. No individual day or location is selected. Counts cannot establish the chance of a ticket.
+
+The [2025 City ZIP](https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/0c4aa89c-ec26-45f7-86a1-eee89e9e3fb1/download/parking-tickets-2025.zip) contains Parking_Tags_Data_2025.csv. Count TIME_OF_INFRACTION from 1200 through 1259 for 157,398 tickets and 2300 through 2359 for 17,209. These were the highest and lowest hours. Noon had 9.1 times as many tickets. Of 2,051,175 records, 2,050,753 contribute to the dial. The other 422 have missing or invalid times. Each bar’s length starts at the inner ring and scales linearly to that year's largest hourly count. Rank is one plus the number of hours with more tickets. The comparison divides the higher total by the lower, displaying a difference for ratios below 1.1 or a zero denominator.
+
+[Try rush hour](https://coolcode.ca/parkingledger/?clock=2025&hour=15&vs=16). The top code and description pair at 3 pm was 207 for an unpaid parking machine (20,631). At 4 pm it was 403 for stopping during rush hour (27,457). The offence table and CSV include all pairs with at least one ticket in either hour, ordered by first count, then second count, then code and description. Swap hours to rerank. Select a row to see that pair’s hourly breakdown with an earlier year, or the following year for 2008.
+
+Play quiz draws distinct pairs without ties from the chosen year. One point goes to each correct guess. Challenge a friend opens the selected pair first, followed by random pairs. The answer reveals the actual city totals, leading offences, the annual ZIP and hour filters. Link to hours shares the year and hours without the quiz. Guesses and score stay in memory.
 
 ## Reading a result
 
@@ -32,7 +41,7 @@ The committed JSON includes per-member counts and per-offence monthly distributi
 
 ## Expand or customize
 
-1. Edit the shortcuts or labels in [web/config.json](web/config.json). Each entry contains a code string, the exact normalized city description and a friendly label. Copy a pair from a group in the public JSON. Set baselineYearsBack to the preferred positive interval. Adding a shortcut does not limit the full selector. Tests exercise adding an extra entry.
+1. Edit the shortcuts or labels in [web/config.json](web/config.json). Each entry contains a code string, the exact normalized city description and a friendly label. Copy a pair from a group in the public JSON. Set baselineYearsBack to the preferred positive interval. Adding a shortcut does not limit the full selector. Tests exercise adding an extra entry. Under clock, opening and rush set the starting pair and Rush hour button as arrays of two local hours from 0 to 23. The rows value sets the initial offence limit. For another quiz pairing, append a distinct pair such as [13,20] to pairs. Keep rounds positive and no larger than the number of distinct non-tied pairs. Rebuild, run the checks below and test both comparison links.
 2. For another complete year inspect the official resource inventory, read the current licence and download the ZIP privately. Verify the year, member list, encodings, daily coverage and unexpected fields. Independently count data rows and missing or invalid HHMM times, reconcile any footer, inspect every exceptional quote and compute the SHA-256 hash. Append a reviewed annual object to sources.json with the same keys as the adjacent year and set summary to true only when a database count trailer is present. Preserve prior releases. Stop and review any revision to a pinned file before changing the pin.
 3. Update checked and rebuild. Run the following from the repository root with Python 3.12. The default command downloads the pinned annual ZIPs to temporary storage one at a time. For an offline run use the second command with reviewed files named YYYY.zip. The alternative uses three workers.
 

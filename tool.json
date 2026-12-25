@@ -1,7 +1,7 @@
 {
   "id": "parkingledger",
   "title": "Parking Ledger",
-  "description": "Compare Toronto tickets by offence and listed fine or search Vancouver blocks by month, year and bylaw section.",
+  "description": "Spin Toronto’s 24-hour ticket clock, guess the busier hour, compare fines or find a Vancouver block.",
   "category": "places",
   "tags": [
     "Toronto",
@@ -11,7 +11,10 @@
     "Vancouver parking tickets",
     "Richards Street",
     "Canada Place",
-    "street blocks"
+    "street blocks",
+    "Ticket Clock",
+    "hourly parking tickets",
+    "quiz"
   ],
   "icon": "receipt-text",
   "url": "/parkingledger/",
